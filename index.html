@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valeriia Fomina - Community Manager Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: fadeInDown 0.8s ease;
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle {
+            font-size: 1.3em;
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        
+        .contact-info a {
+            color: #667eea;
+            text-decoration: none;
+            padding: 8px 16px;
+            border: 2px solid #667eea;
+            border-radius: 25px;
+            transition: all 0.3s;
+        }
+        
+        .contact-info a:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            animation: fadeInUp 0.8s ease;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        h2 {
+            font-size: 2em;
+            margin-bottom: 25px;
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-10px) scale(1.05);
+        }
+        
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .experience-item {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+            transition: all 0.3s;
+        }
+        
+        .experience-item:hover {
+            background: #e9ecef;
+            transform: translateX(10px);
+        }
+        
+        .experience-title {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+        
+        .experience-period {
+            color: #999;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+        
+        .experience-item ul {
+            margin-left: 20px;
+            line-height: 1.8;
+        }
+        
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .skill-tag {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 1em;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .skill-tag:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .skill-tag.ai {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        .skill-tag.ai:hover {
+            box-shadow: 0 5px 15px rgba(245, 87, 108, 0.4);
+        }
+        
+        .platforms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .platform-card {
+            background: white;
+            border: 2px solid #667eea;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            font-weight: bold;
+            color: #667eea;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .platform-card:hover {
+            background: #667eea;
+            color: white;
+            transform: rotate(5deg) scale(1.05);
+        }
+        
+        .content-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .content-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            transition: all 0.3s;
+        }
+        
+        .content-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(245, 87, 108, 0.4);
+        }
+        
+        .content-card h3 {
+            font-size: 1.4em;
+            margin-bottom: 15px;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .gallery-item {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .gallery-caption {
+            padding: 15px;
+            color: #666;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+        
+        .gallery-stats {
+            padding: 10px 15px;
+            background: #f8f9fa;
+            display: flex;
+            justify-content: space-around;
+            font-size: 0.9em;
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .testimonial {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border-left: 5px solid #764ba2;
+            font-style: italic;
+            line-height: 1.8;
+        }
+        
+        .testimonial-author {
+            margin-top: 15px;
+            font-weight: bold;
+            color: #667eea;
+            font-style: normal;
+        }
+        
+        .cta-section {
+            text-align: center;
+            padding: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 20px;
+            margin-top: 40px;
+        }
+        
+        .cta-button {
+            background: white;
+            color: #667eea;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+        
+        .cta-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(255,255,255,0.3);
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            
+            .section {
+                padding: 25px;
+            }
+            
+            .stats-grid, .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Valeriia Fomina</h1>
+            <p class="subtitle">Community Manager | SMM | Content Creator | Player Experience</p>
+            <div class="contact-info">
+                <a href="mailto:valeriiafomina@gmail.com">📧 Email</a>
+                <a href="https://linkedin.com/in/valeriia-fomina" target="_blank">💼 LinkedIn</a>
+                <a href="#">📍 Belgrade, Serbia</a>
+            </div>
+        </header>
+
+        <div class="section">
+            <h2>📊 Impact at a Glance</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">15M+</div>
+                    <div class="stat-label">MAU on Fishdom</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">0→100K</div>
+                    <div class="stat-label">Built Island Hoppers FB Community</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">6+ Years</div>
+                    <div class="stat-label">Community Management Experience</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">8 Platforms</div>
+                    <div class="stat-label">Discord, Telegram, FB, IG, X, YouTube</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🎮 Games I've Worked With</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">🐠</div>
+                    <div class="stat-label">Fishdom</div>
+                    <small style="opacity: 0.8;">15M MAU | 2018-2021<br>7M+ Facebook followers</small>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">🏝️</div>
+                    <div class="stat-label">Island Hoppers</div>
+                    <small style="opacity: 0.8;">1M MAU | 2021-2024<br>Grew FB from 0 to 100K (10% MAU)</small>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">😴</div>
+                    <div class="stat-label">Sleepagotchi</div>
+                    <small style="opacity: 0.8;">2024-2025<br>120K+ combined followers</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>✨ Content Examples</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Crect fill='%23667eea' width='800' height='600'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='24' fill='white'%3ESleepagotchi X Post%3C/text%3E%3C/svg%3E" alt="Sleepagotchi X Post">
+                    <div class="gallery-caption">
+                        <strong>Community Update & Game Mechanic Explanation</strong><br>
+                        Clear communication addressing user feedback and explaining the new Equilibrium system with emoji-enhanced formatting
+                    </div>
+                    <div class="gallery-stats">
+                        <span>👁️ 12K views</span>
+                        <span>❤️ 201 likes</span>
+                        <span>🔄 23 retweets</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Crect fill='%23764ba2' width='800' height='600'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='24' fill='white'%3EDiscord Announcement%3C/text%3E%3C/svg%3E" alt="Discord Announcement">
+                    <div class="gallery-caption">
+                        <strong>Discord Milestone Announcement</strong><br>
+                        Engaging announcement for game version transition with emotional storytelling and clear CTAs
+                    </div>
+                    <div class="gallery-stats">
+                        <span>❤️ 206 reactions</span>
+                        <span>👁️ 14.3K views</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Crect fill='%23f5576c' width='800' height='600'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='24' fill='white'%3EIsland Hoppers Contest%3C/text%3E%3C/svg%3E" alt="Island Hoppers Contest">
+                    <div class="gallery-caption">
+                        <strong>Interactive Contest Post</strong><br>
+                        User-generated engagement campaign with tiered rewards - "the prize is up to you" mechanic
+                    </div>
+                    <div class="gallery-stats">
+                        <span>👍 588 reactions</span>
+                        <span>💬 758 comments</span>
+                        <span>👁️ High engagement</span>
+                    </div>
+                </div>
+            </div>
+            <p style="margin-top: 20px; color: #666; text-align: center;">
+                📎 <a href="https://www.facebook.com/IslandHoppersGame/posts/pfbid02gWYN9Qu4ryQF1hPr5EECfzNjC1REjS1pfttY7TLBNd8QiB5m6WHmHmPDSEEQjNURl" target="_blank" style="color: #667eea; font-weight: bold;">View epic engagement post on Facebook →</a>
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>📝 Content Types I Create</h2>
+            <div class="content-types">
+                <div class="content-card">
+                    <h3>🎪 Interactive & Entertainment</h3>
+                    <p>Contests, giveaways, challenges, polls, community games that drive engagement and foster participation</p>
+                </div>
+                <div class="content-card">
+                    <h3>📚 Educational Content</h3>
+                    <p>Game guides, tutorials, FAQs, knowledge base articles, support materials that help users succeed</p>
+                </div>
+                <div class="content-card">
+                    <h3>🎯 Announcements & Updates</h3>
+                    <p>Event teasers, update announcements, patch notes, game release communications</p>
+                </div>
+                <div class="content-card">
+                    <h3>🎬 Live Events</h3>
+                    <p>AMA sessions, livestreams, chat events, community gatherings that build connection</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🚀 Platforms & Communities</h2>
+            <div class="platforms-grid">
+                <div class="platform-card">Discord<br><small>35K members</small></div>
+                <div class="platform-card">Telegram<br><small>85K combined</small></div>
+                <div class="platform-card">Facebook<br><small>7M+ reach</small></div>
+                <div class="platform-card">Instagram<br><small>600K+</small></div>
+                <div class="platform-card">X (Twitter)<br><small>140K+</small></div>
+                <div class="platform-card">YouTube<br><small>300K subs</small></div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>💼 Professional Experience</h2>
+            
+            <div class="experience-item">
+                <div class="experience-title">Community Marketing Manager - Sleepagotchi</div>
+                <div class="experience-period">Mar 2024 - Sep 2025</div>
+                <ul>
+                    <li>Managed 120K+ community members across Discord (35K), Telegram (85K combined), and X (60K)</li>
+                    <li>Produced various content and ran campaigns maintaining high engagement</li>
+                    <li>Organized and co-hosted online chat events & livestreams</li>
+                    <li>Led team of moderators and gathered user feedback for product improvements</li>
+                    <li>Prepared comprehensive support materials: knowledge base articles, FAQs, game guides</li>
+                    <li>Managed app store reviews and direct user communication</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <div class="experience-title">Community Manager - Nexters</div>
+                <div class="experience-period">Nov 2021 - Nov 2024</div>
+                <ul>
+                    <li><strong>Built Island Hoppers Facebook community from 0 to 100K followers</strong> (~10% of MAU)</li>
+                    <li>Executed comprehensive content strategy for Facebook and Instagram (156K+ total)</li>
+                    <li>Analyzed social media metrics to continuously optimize engagement strategies</li>
+                    <li>Performed surveys for community, marketing, and product purposes</li>
+                    <li>Composed promotional content for App Store and Google Play features</li>
+                    <li>Gathered and analyzed user feedback generating actionable reports</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <div class="experience-title">Community Manager - Playrix</div>
+                <div class="experience-period">Dec 2018 - Nov 2021</div>
+                <ul>
+                    <li><strong>Managed Fishdom's 15M MAU community</strong> across 5 major platforms</li>
+                    <li>Executed content strategy for Facebook (7M), Instagram (600K), X (80K), YouTube (300K)</li>
+                    <li>Led team of moderators for large-scale community management</li>
+                    <li>Analyzed metrics and optimized strategies for maximum engagement</li>
+                    <li>Created promotional texts for game events in app stores</li>
+                    <li>Provided direct user support and gathered feedback for reports</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <div class="experience-title">Customer Support Representative - Playrix</div>
+                <div class="experience-period">Nov 2017 - Dec 2018</div>
+                <ul>
+                    <li>Resolved user issues via email, social media, and helpdesk service</li>
+                    <li>Maintained support knowledge base and created templates for team</li>
+                    <li>Gathered and analyzed user feedback to generate improvement reports</li>
+                    <li>Advised on creating new tools to boost Customer Support Team productivity</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🛠️ Tools & Technologies</h2>
+            
+            <h3 style="color: #667eea; font-size: 1.3em; margin: 20px 0 15px 0;">Project Management & Analytics</h3>
+            <div class="skills-grid">
+                <div class="skill-tag">Jira</div>
+                <div class="skill-tag">Asana</div>
+                <div class="skill-tag">Trello</div>
+                <div class="skill-tag">Miro</div>
+                <div class="skill-tag">Confluence</div>
+                <div class="skill-tag">AppFollow</div>
+                <div class="skill-tag">SendGrid</div>
+            </div>
+
+            <h3 style="color: #667eea; font-size: 1.3em; margin: 30px 0 15px 0;">Social Media Platforms</h3>
+            <div class="skills-grid">
+                <div class="skill-tag">Discord</div>
+                <div class="skill-tag">Telegram</div>
+                <div class="skill-tag">Instagram</div>
+                <div class="skill-tag">Facebook</div>
+                <div class="skill-tag">X (Twitter)</div>
+                <div class="skill-tag">YouTube</div>
+            </div>
+
+            <h3 style="color: #667eea; font-size: 1.3em; margin: 30px 0 15px 0;">Content Creation & Design</h3>
+            <div class="skills-grid">
+                <div class="skill-tag">ReStream</div>
+                <div class="skill-tag">Figma</div>
+                <div class="skill-tag">Canva</div>
+                <div class="skill-tag">Slack</div>
+            </div>
+
+            <h3 style="color: #f5576c; font-size: 1.3em; margin: 30px 0 15px 0;">🤖 AI Tools</h3>
+            <div class="skills-grid">
+                <div class="skill-tag ai">ChatGPT</div>
+                <div class="skill-tag ai">Claude</div>
+                <div class="skill-tag ai">Gemini</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>💬 What Colleagues Say</h2>
+            
+            <div class="testimonial">
+                <p>"Valeriia is an exceptional community manager with outstanding communication skills. She has a natural ability to connect with people, build meaningful relationships, and foster a positive, engaging community environment. One of her standout qualities is her professionalism and efficiency in collaborating across teams. Whenever she needed specific multimedia content from my team, her requests were always clear, concise, and well-organized, ensuring we had everything we needed to deliver effectively. She consistently respected schedules and deadlines, making her an absolute pleasure to work with. I highly recommend Valeriia for her incredible talent and dedication to excellence in community management."</p>
+                <div class="testimonial-author">— Daniel, Head of Multimedia Production at Nexters</div>
+            </div>
+
+            <div class="testimonial">
+                <p>"I had the pleasure of working with Valeriia, and I can't recommend her highly enough. She was an absolute joy to work with, funny, and always brought positive vibes. She's very professional, creative and also incredibly reliable. Valeriia is a perfect asset to any team and I'm confident she'll excel in any next role. Make sure to get in touch with her ♡"</p>
+                <div class="testimonial-author">— Nell, Graphic Designer at Nexters</div>
+            </div>
+
+            <div class="testimonial">
+                <p>"Valeriia is definitely one of the best colleagues I've worked with! She's smart, intelligent, responsible and, of course, incredibly funny - both as a professional and as a friend. You'll be lucky to have her in your team!"</p>
+                <div class="testimonial-author">— Oleg, Motion Designer at Nexters</div>
+            </div>
+
+            <div class="testimonial">
+                <p>"If you've never met Valeriia, here's what you should know about her: She's driven - if she sets a goal, you bet she will do everything in her power to achieve it. She's resourceful - Valeriia's ability to find creative solutions in challenging situations speaks for itself. She's a true professional. Either working on her own or with other Community or Content Managers, Valeriia will deliver excellent results — no doubt about that. There are many more amazing things I can say about my dear friend and former colleague, but there are only 3,000 characters available :D Let's just say that Valeriia is one of the best Community Managers out there, and I highly recommend getting in touch with her!"</p>
+                <div class="testimonial-author">— Tatiana, Community Manager at Playrix</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🌐 Languages</h2>
+            <div class="skills-grid">
+                <div class="skill-tag">🇬🇧 English - Advanced (IELTS 8.0)</div>
+                <div class="skill-tag">🇷🇺 Russian - Native</div>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <h2 style="color: white; border: none;">Let's Work Together!</h2>
+            <p style="font-size: 1.2em; margin: 20px 0;">Ready to build engaging communities and create compelling content</p>
+            <button class="cta-button" onclick="window.location.href='mailto:valeriiafomina@gmail.com'">Get in Touch</button>
+        </div>
+    </div>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'all 0.6s ease';
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
